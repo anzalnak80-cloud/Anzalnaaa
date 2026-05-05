@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crush Test</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #ff758c, #ffb199);
+    font-family: monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.start { position: absolute; }
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 10px;
+    text-align: center;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border-radius: 20px;
+    border: none;
+    background: white;
+    color: #ff4b5c;
+    font-weight: bold;
+}
+
+#main { display: none; }
+
+#text { font-size: 1.5em; }
+
+.cursor {
+    display: inline-block;
+    width: 8px;
+    background: white;
+    animation: blink 1s infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.arrow {
+    font-size: 2rem;
+    position: absolute;
+    bottom: 80px;
+    animation: swing 1s infinite alternate;
+}
+@keyframes swing {
+    from { transform: translateX(-20px); }
+    to { transform: translateX(20px); }
+}
+</style>
+</head>
+
+<body onclick="trackTap()">
+
+<div class="start" id="start">
+    <h2>To Muhammad from Anzalna</h2>
+    <p>Type her birthdate to start…</p>
+    <input type="text" id="pass" placeholder="ddmonthyyyy">
+    <br>
+    <button onclick="check()">Start</button>
+    <p id="wrong" style="display:none;">Wrong 👀 try again</p>
+</div>
+
+<div id="main">
+    <div id="text"></div><span class="cursor"></span>
+
+    <div id="opt1" style="display:none;">
+        <button onclick="q2()">Yes 😏</button>
+        <button onclick="q2()">Yes 👀</button>
+    </div>
+
+    <div id="opt2" style="display:none;">
+        <button onclick="yesPath()">Yes 😏</button>
+        <button onclick="noPath()">No 😶</button>
+    </div>
+</div>
+
+<div class="arrow" id="arrow" style="display:none;">👇</div>
+
+<script>
+let tapCount = 0;
+let lastTap = 0;
+
+function trackTap() {
+    let now = new Date().getTime();
+    if (now - lastTap < 500) tapCount++;
+    else tapCount = 1;
+    lastTap = now;
+
+    if (tapCount >= 2) secret();
+}
+
+function secret() {
+    document.getElementById("text").innerHTML = "Caught you 😏 you were too curious 💀";
+    document.getElementById("opt1").style.display = "none";
+    document.getElementById("opt2").style.display = "none";
+    document.getElementById("arrow").style.display = "none";
+}
+
+function check() {
+    let val = document.getElementById("pass").value.toLowerCase();
+    if(val === "14june2009") {
+        document.getElementById("start").style.display = "none";
+        document.getElementById("main").style.display = "block";
+        start();
+    } else {
+        document.getElementById("wrong").style.display = "block";
+    }
+}
+
+const text = document.getElementById("text");
+
+function typeLine(line, speed=40) {
+    return new Promise(resolve => {
+        let i = 0;
+        function typing() {
+            if (i < line.length) {
+                text.innerHTML += line.charAt(i);
+                i++;
+                setTimeout(typing, speed);
+            } else resolve();
+        }
+        typing();
+    });
+}
+
+function pause(ms) {
+    return new Promise(res => setTimeout(res, ms));
+}
+
+async function start() {
+    await typeLine("You like me na...?? 👀");
+    await pause(800);
+    document.getElementById("opt1").style.display = "block";
+    document.getElementById("arrow").style.display = "block";
+}
+
+async function q2() {
+    text.innerHTML = "";
+    document.getElementById("opt1").style.display = "none";
+
+    await typeLine("Don’t lie 😏");
+    await pause(1000);
+
+    text.innerHTML = "";
+    await typeLine("Still thinking...??");
+    await pause(800);
+
+    document.getElementById("opt2").style.display = "block";
+}
+
+async function yesPath() {
+    text.innerHTML = "";
+    document.getElementById("opt2").style.display = "none";
+
+    await typeLine("I knew it... you hate me 😌");
+    await pause(1000);
+
+    text.innerHTML = "";
+    await typeLine("I hate you too 😤");
+    await pause(1000);
+
+    text.innerHTML = "";
+    await typeLine("Byee 👋");
+}
+
+async function noPath() {
+    text.innerHTML = "";
+    document.getElementById("opt2").style.display = "none";
+
+    await typeLine("Yes good choice btw 😏");
+    await pause(1000);
+
+    text.innerHTML = "";
+    await typeLine("Byee 👋");
+    await pause(800);
+
+    text.innerHTML = "";
+    await typeLine("Don’t forget to send me reels 😂");
+    await pause(800);
+
+    text.innerHTML = "";
+    await typeLine("And react on mine 😌");
+}
+</script>
+
+</body>
+</html>
